@@ -44,6 +44,9 @@ class OutlookSyncScheduler:
         """Start the background synchronization scheduler task."""
         if self._running:
             return
+        if not self.settings.microsoft_client_id or not self.settings.microsoft_client_secret:
+            logger.info("Outlook sync scheduler skipped (Microsoft credentials not configured)")
+            return
         self._running = True
         self._task = asyncio.create_task(self._run_loop(), name="outlook_sync_scheduler")
         logger.info("Outlook sync scheduler started", interval_minutes=self.settings.email_sync_interval_minutes)
